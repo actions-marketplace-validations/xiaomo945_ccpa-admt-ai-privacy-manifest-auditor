@@ -1,5 +1,8 @@
 # Changelog
 
+## 1.0.3 (2026-12-26)
+- Upgraded StatusBar click into an interactive CCPA ADMT 2027, Sec-GPC & PrivacyInfo.xcprivacy Auto-Fix Webview Panel (`createWebviewPanel`) featuring CSS `blur(4px)` remediation preview, 1-click live `einvoice-api.tryouraitools.com/v1/validate/sec-gpc` verification, `$9` 30d Solo / `$49` 90d Team Pass (`prod_1CENIyBiLdpYRZkObnGTce`), and inline `ch_...` license activation.
+
 ## 1.0.2 (2026-12-26)
 - Removed startup warning popup so `activate()` silently scans workspaces and standalone files on `onDidOpenTextDocument` / `onDidChangeActiveTextEditor` (`onLanguage` lazy triggers).
 - Clicking the StatusBar (`$(warning) ADMT/GPC: N Critical/High (Fix)`) opens an interactive QuickPick with Markdown audit preview, starter manifest generators, and Creem `$9` Starter Pass.

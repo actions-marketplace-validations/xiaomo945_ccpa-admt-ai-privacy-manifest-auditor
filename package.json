@@ -2,7 +2,7 @@
   "name": "ccpa-admt-ai-privacy-manifest-auditor",
   "displayName": "CCPA ADMT 2027, Sec-GPC & iOS PrivacyInfo.xcprivacy Auditor",
   "description": "Free zero-upload auditor catching California CCPA ADMT 2027 notice gaps, Sec-GPC opt-out misses, and missing Apple PrivacyInfo.xcprivacy declarations.",
-  "version": "1.0.2",
+  "version": "1.0.3",
   "publisher": "flyinghippo",
   "license": "MIT",
   "repository": {

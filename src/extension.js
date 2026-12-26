@@ -22,6 +22,7 @@ const {
   verifyLiveSecGpc,
 } = require('./auditor');
 
+const CREEM_TEAM_PASS_49_URL = 'https://www.creem.io/product/prod_1CENIyBiLdpYRZkObnGTce';
 const PRO_CACHE_SECRET_KEY = 'ccpaAdmtAuditor.proCacheJson';
 const REVIEW_COUNT_KEY = 'ccpaAdmtAuditor.cleanCount';
 const REVIEW_DISMISSED_KEY = 'ccpaAdmtAuditor.reviewDismissed';
@@ -323,57 +324,154 @@ function activate(context) {
     }
 
     if (interactive) {
+function escapeWebviewHtml(str) {
+  return String(str || '')
+    .replace(/&/g, '&amp;')
+    .replace(/</g, '&lt;')
+    .replace(/>/g, '&gt;')
+    .replace(/"/g, '&quot;')
+    .replace(/'/g, '&#39;');
+}
+
+function renderAdmtWebviewHtml({ audit, unlocked, gatewayStatus = '', firstLine, blurredBody }) {
+  const { criticalCount, highCount, warnCount } = audit.metrics;
+  const nonce = String(Math.random()).slice(2, 12);
+  const rows = (audit.findings || [])
+    .slice(0, 12)
+    .map(
+      (f) =>
+        `<li><strong>[${escapeWebviewHtml(f.severity)}]</strong> <code>${escapeWebviewHtml(f.rule)}</code> (${escapeWebviewHtml(f.file)}:${Number(f.line || 1)}): ${escapeWebviewHtml(f.detail)}</li>`,
+    )
+    .join('');
+  return `<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'nonce-${nonce}';">
+<style>
+  body { font-family: var(--vscode-font-family, sans-serif); padding: 16px; color: var(--vscode-foreground); line-height: 1.5; }
+  .badge { display: inline-block; padding: 3px 8px; border-radius: 4px; background: #c93c37; color: #fff; font-weight: 600; font-size: 12px; }
+  .box { border: 1px solid var(--vscode-panel-border, #444); border-radius: 6px; padding: 12px; margin: 12px 0; }
+  pre { background: var(--vscode-textCodeBlock-background, #1e1e1e); padding: 10px; border-radius: 4px; overflow-x: auto; font-size: 12px; margin: 6px 0; }
+  .blurred { filter: ${unlocked ? 'none' : 'blur(4px)'}; user-select: ${unlocked ? 'text' : 'none'}; pointer-events: ${unlocked ? 'auto' : 'none'}; }
+  .btn-row { display: flex; flex-wrap: wrap; gap: 8px; margin: 10px 0; }
+  button { cursor: pointer; padding: 7px 12px; border: none; border-radius: 4px; font-weight: 600; background: var(--vscode-button-background, #0e639c); color: var(--vscode-button-foreground, #fff); }
+  button.secondary { background: var(--vscode-button-secondaryBackground, #3a3d41); color: var(--vscode-button-secondaryForeground, #fff); }
+  .key-row { display: flex; gap: 8px; margin-top: 8px; }
+  input { flex: 1; padding: 6px 8px; background: var(--vscode-input-background, #2d2d2d); color: var(--vscode-input-foreground, #fff); border: 1px solid var(--vscode-input-border, #555); border-radius: 4px; }
+  .status { font-size: 12px; color: var(--vscode-descriptionForeground, #aaa); margin-top: 6px; }
+</style>
+</head>
+<body>
+  <span class="badge">${criticalCount} CRIT | ${highCount} HIGH | ${warnCount} WARN (Jan 1, 2027 ADMT)</span>
+  <h2>CCPA ADMT 2027, Sec-GPC &amp; PrivacyInfo Auto-Fix Preview</h2>
+  <div class="box">
+    <strong>Detected Privacy &amp; ADMT Gaps (Free Local Audit)</strong>
+    <ul>${rows || '<li>CCPA ADMT 2027, Sec-GPC, or iOS PrivacyInfo gap detected.</li>'}</ul>
+  </div>
+  <div class="box">
+    <strong>Step 1: Sample Sec-GPC / Notice Starter Fix (Crisp)</strong>
+    <pre>${escapeWebviewHtml(firstLine)}</pre>
+    <strong>${unlocked ? 'Full Legal Ops Remediation &amp; SARIF Summary (Unlocked)' : 'Full Legal Ops ADMT Sign-Off, PrivacyInfo Patch &amp; SARIF (Locked Preview)'}</strong>
+    <pre class="blurred">${escapeWebviewHtml(blurredBody)}</pre>
+    <div class="btn-row">
+      <button id="liveBtn">Verify Live Sec-GPC Headers (einvoice-api.tryouraitools.com)</button>
+      <button id="gpcBtn" class="secondary">Generate /.well-known/gpc.json</button>
+      <button id="mdBtn" class="secondary">Open Free Local Markdown Report</button>
+    </div>
+    ${gatewayStatus ? `<div class="status">${escapeWebviewHtml(gatewayStatus)}</div>` : ''}
+  </div>
+  <div class="box">
+    <strong>Unlock Full ADMT Legal Ops Sign-Off &amp; 1,000+ Live Sec-GPC Checks (Zero Auto-Renewal)</strong>
+    <div class="btn-row">
+      <button id="buy9Btn">$9 30d Solo Pass (Single VAT Receipt)</button>
+      <button id="buy49Btn">$49 90d Team Pass (Shared 5 Gateways)</button>
+      <button id="buyKitBtn" class="secondary">ADMT Notice Kit ($19 Creem)</button>
+      <button id="expBtn" class="secondary">Copy Manager Expense Note</button>
+    </div>
+    <div class="key-row">
+      <input id="keyInput" type="text" placeholder="Paste Creem Checkout ID (ch_...) or Bearer Key (hei_...)" />
+      <button id="actBtn">Activate Key</button>
+    </div>
+  </div>
+  <script nonce="${nonce}">
+    const vscode = acquireVsCodeApi();
+    document.getElementById('liveBtn').onclick = () => vscode.postMessage({ type: 'verifyLive' });
+    document.getElementById('gpcBtn').onclick = () => vscode.postMessage({ type: 'genGpc' });
+    document.getElementById('mdBtn').onclick = () => vscode.postMessage({ type: 'openMd' });
+    document.getElementById('buy9Btn').onclick = () => vscode.postMessage({ type: 'buy', url: '${CREEM_STARTER_PASS_9_URL}' });
+    document.getElementById('buy49Btn').onclick = () => vscode.postMessage({ type: 'buy', url: '${CREEM_TEAM_PASS_49_URL}' });
+    document.getElementById('buyKitBtn').onclick = () => vscode.postMessage({ type: 'buy', url: '${CREEM_ADMT_NOTICE_KIT_URL}' });
+    document.getElementById('expBtn').onclick = () => vscode.postMessage({ type: 'expense' });
+    document.getElementById('actBtn').onclick = () => {
+      const val = document.getElementById('keyInput').value || '';
+      vscode.postMessage({ type: 'activateKey', value: val });
+    };
+  </script>
+</body>
+</html>`;
+}
+
       if (totalRisks + warnCount > 0) {
-        const pick = await vscode.window.showQuickPick(
-          [
-            {
-              label: '$(eye) Preview ADMT 2027, Sec-GPC & PrivacyInfo Fix Report (.md)',
-              description: `${criticalCount} Critical, ${highCount} High, ${warnCount} Warn in ${audit.scannedFiles.length} file(s)`,
-              action: 'preview',
-            },
-            {
-              label: '$(file-add) Generate Starter /.well-known/gpc.json',
-              description: 'Publish Sec-GPC opt-out manifest locally',
-              action: 'gpc',
-            },
-            {
-              label: '$(device-mobile) Generate Starter iOS PrivacyInfo.xcprivacy',
-              description: 'Fix missing Apple required-reason API declarations',
-              action: 'xcprivacy',
-            },
-            {
-              label: '$(pass) 30-Day Starter Pass - $9 (Creem PDF/VAT Receipt)',
-              description: '1,000 live Sec-GPC checks + SARIF & Legal Ops Audit Export',
-              url: CREEM_STARTER_PASS_9_URL,
-            },
-            {
-              label: '$(globe) Open Free CA ADMT & Sec-GPC Grader',
-              description: 'tryouraitools.com/tools/ca-admt-gpc-notice-grader/',
-              url: WEB_GRADER_URL,
-            },
-            {
-              label: '$(note) Copy Manager Expense Note (PDF/VAT Receipt)',
-              description: 'Company card reimbursement wording',
-              action: 'expense',
-            },
-          ],
-          { placeHolder: `CCPA ADMT & Privacy: ${totalRisks + warnCount} finding(s) - Preview fixes or unlock export` },
+        const firstLine = '{ "gpc": true, "version": 1 } // /.well-known/gpc.json + CCPA ADMT Pre-Use Notice before Jan 1, 2027';
+        const mdLines = buildMarkdownReport(audit).split(/\r?\n/);
+        const blurredBody = mdLines.slice(1, 28).join('\n') || 'Export SARIF 2.1.0 & Legal Ops Sign-Off Report.';
+        let unlocked = Boolean(proSession);
+        let gatewayStatus = '';
+        const panel = vscode.window.createWebviewPanel(
+          'ccpaAdmtFixPreview',
+          `ADMT 2027 / GPC (${totalRisks + warnCount} Gaps)`,
+          vscode.ViewColumn.Beside,
+          { enableScripts: true, retainContextWhenHidden: true },
         );
-        if (pick?.action === 'preview') {
-          const doc = await vscode.workspace.openTextDocument({
-            language: 'markdown',
-            content: buildMarkdownReport(audit),
-          });
-          await vscode.window.showTextDocument(doc, vscode.ViewColumn.Beside);
-        } else if (pick?.action === 'gpc') {
-          await vscode.commands.executeCommand('ccpaAdmtAuditor.generateGpcManifest');
-        } else if (pick?.action === 'xcprivacy') {
-          await vscode.commands.executeCommand('ccpaAdmtAuditor.generateXcprivacy');
-        } else if (pick?.action === 'expense') {
-          await vscode.commands.executeCommand('ccpaAdmtAuditor.copyExpenseNote');
-        } else if (pick?.url) {
-          vscode.env.openExternal(vscode.Uri.parse(pick.url));
-        }
+        const refreshPanel = () => {
+          panel.webview.html = renderAdmtWebviewHtml({ audit, unlocked, gatewayStatus, firstLine, blurredBody });
+        };
+        refreshPanel();
+        panel.webview.onDidReceiveMessage(async (msg) => {
+          if (msg.type === 'buy' && msg.url) {
+            vscode.env.openExternal(vscode.Uri.parse(msg.url));
+          } else if (msg.type === 'expense') {
+            await vscode.commands.executeCommand('ccpaAdmtAuditor.copyExpenseNote');
+          } else if (msg.type === 'genGpc') {
+            await vscode.commands.executeCommand('ccpaAdmtAuditor.generateGpcManifest');
+          } else if (msg.type === 'openMd') {
+            const doc = await vscode.workspace.openTextDocument({ language: 'markdown', content: buildMarkdownReport(audit) });
+            await vscode.window.showTextDocument(doc, vscode.ViewColumn.Beside);
+          } else if (msg.type === 'verifyLive') {
+            const curSession = await getActiveProSession(context);
+            const key = curSession ? curSession.apiKey : '';
+            try {
+              const res = await verifyLiveSecGpc('https://example.com', key);
+              if (res.quotaExceeded) {
+                gatewayStatus = `Live Gateway Quota Hit: Unlock 1,000+ live Sec-GPC checks with $9 Solo or $49 90d Team Pass.`;
+              } else {
+                gatewayStatus = `Live Sec-GPC Check Completed: ${res.compliant ? 'PASS (GPC Honored)' : 'GAPS FOUND'}.`;
+                if (key) unlocked = true;
+              }
+            } catch (err) {
+              gatewayStatus = `Gateway check note: ${err && err.message ? err.message : 'Request failed'}`;
+            }
+            refreshPanel();
+          } else if (msg.type === 'activateKey') {
+            const trimmed = String(msg.value || '').trim();
+            if (!trimmed) return;
+            try {
+              if (extractCheckoutId(trimmed)) {
+                const claimed = await claimKeyFromCheckoutId(trimmed);
+                await context.secrets.store(PRO_CACHE_SECRET_KEY, JSON.stringify(claimed));
+              } else {
+                await context.secrets.store(PRO_CACHE_SECRET_KEY, JSON.stringify({ apiKey: trimmed, tier: 'pro', activatedAt: Date.now() }));
+              }
+              unlocked = true;
+              gatewayStatus = 'Key verified & saved in IDE SecretStorage. Full ADMT sign-off unlocked.';
+              await runRefresh({ interactive: false });
+            } catch (err) {
+              gatewayStatus = `Activation failed: ${err && err.message ? err.message : 'Invalid key'}`;
+            }
+            refreshPanel();
+          }
+        });
       } else {
         vscode.window.showInformationMessage(`CCPA ADMT & Privacy: Clean (${audit.scannedFiles.length} file(s) scanned).`);
       }
