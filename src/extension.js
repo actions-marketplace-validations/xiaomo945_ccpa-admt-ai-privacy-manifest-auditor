@@ -286,40 +286,95 @@ function activate(context) {
   const runRefresh = async ({ interactive = false } = {}) => {
     const root = getPrimaryRoot();
     const proSession = await getActiveProSession(context);
-    if (!root) {
-      statusBar.text = '$(shield) ADMT/GPC: No Folder';
-      treeProvider.refresh(null, Boolean(proSession));
-      return null;
+    let audit;
+    if (root) {
+      audit = scanWorkspace(root);
+    } else {
+      const activeDoc = vscode.window.activeTextEditor?.document;
+      if (activeDoc && activeDoc.uri.scheme === 'file') {
+        const relName = path.basename(activeDoc.uri.fsPath);
+        const fileFindings = scanDocumentContent(relName, activeDoc.getText(), activeDoc.uri.fsPath) || [];
+        const criticalCount = fileFindings.filter((f) => f.severity === 'CRITICAL').length;
+        const highCount = fileFindings.filter((f) => f.severity === 'HIGH').length;
+        const warnCount = fileFindings.filter((f) => f.severity === 'WARN').length;
+        audit = {
+          scannedFiles: [relName],
+          findings: fileFindings,
+          metrics: { criticalCount, highCount, warnCount, totalCount: fileFindings.length },
+        };
+      } else {
+        statusBar.text = '$(shield) ADMT/GPC Ready';
+        treeProvider.refresh(null, Boolean(proSession));
+        return null;
+      }
     }
 
-    const audit = scanWorkspace(root);
     updateDiagnostics(diagnostics, audit);
     treeProvider.refresh(audit, Boolean(proSession));
 
-    const { criticalCount, highCount } = audit.metrics;
+    const { criticalCount, highCount, warnCount } = audit.metrics;
+    const totalRisks = criticalCount + highCount;
     if (criticalCount > 0) {
-      statusBar.text = `$(shield) ADMT/GPC: ${criticalCount} Critical`;
-      if (!criticalNotified || interactive) {
-        criticalNotified = true;
-        const action = await vscode.window.showWarningMessage(
-          `CCPA ADMT & Privacy Guard caught ${criticalCount} CRITICAL ADMT 2027 / Sec-GPC / PrivacyInfo.xcprivacy gap(s).`,
-          'Open CA ADMT Grader',
-          'Export Audit ($9 Pass)',
-        );
-        if (action === 'Open CA ADMT Grader') {
-          vscode.env.openExternal(vscode.Uri.parse(WEB_GRADER_URL));
-        } else if (action === 'Export Audit ($9 Pass)') {
-          await vscode.commands.executeCommand('ccpaAdmtAuditor.exportAuditReport');
-        }
-      }
+      statusBar.text = `$(warning) ADMT/GPC: ${criticalCount} Critical (Fix)`;
     } else if (highCount > 0) {
-      statusBar.text = `$(shield) ADMT/GPC: ${highCount} High`;
-      if (interactive) {
-        vscode.window.showInformationMessage(`CCPA ADMT & Privacy: 0 Critical, ${highCount} High finding(s).`);
-      }
+      statusBar.text = `$(warning) ADMT/GPC: ${highCount} High (Fix)`;
     } else {
       statusBar.text = '$(shield) ADMT/GPC: Clean';
-      if (interactive) {
+    }
+
+    if (interactive) {
+      if (totalRisks + warnCount > 0) {
+        const pick = await vscode.window.showQuickPick(
+          [
+            {
+              label: '$(eye) Preview ADMT 2027, Sec-GPC & PrivacyInfo Fix Report (.md)',
+              description: `${criticalCount} Critical, ${highCount} High, ${warnCount} Warn in ${audit.scannedFiles.length} file(s)`,
+              action: 'preview',
+            },
+            {
+              label: '$(file-add) Generate Starter /.well-known/gpc.json',
+              description: 'Publish Sec-GPC opt-out manifest locally',
+              action: 'gpc',
+            },
+            {
+              label: '$(device-mobile) Generate Starter iOS PrivacyInfo.xcprivacy',
+              description: 'Fix missing Apple required-reason API declarations',
+              action: 'xcprivacy',
+            },
+            {
+              label: '$(pass) 30-Day Starter Pass - $9 (Creem PDF/VAT Receipt)',
+              description: '1,000 live Sec-GPC checks + SARIF & Legal Ops Audit Export',
+              url: CREEM_STARTER_PASS_9_URL,
+            },
+            {
+              label: '$(globe) Open Free CA ADMT & Sec-GPC Grader',
+              description: 'tryouraitools.com/tools/ca-admt-gpc-notice-grader/',
+              url: WEB_GRADER_URL,
+            },
+            {
+              label: '$(note) Copy Manager Expense Note (PDF/VAT Receipt)',
+              description: 'Company card reimbursement wording',
+              action: 'expense',
+            },
+          ],
+          { placeHolder: `CCPA ADMT & Privacy: ${totalRisks + warnCount} finding(s) - Preview fixes or unlock export` },
+        );
+        if (pick?.action === 'preview') {
+          const doc = await vscode.workspace.openTextDocument({
+            language: 'markdown',
+            content: buildMarkdownReport(audit),
+          });
+          await vscode.window.showTextDocument(doc, vscode.ViewColumn.Beside);
+        } else if (pick?.action === 'gpc') {
+          await vscode.commands.executeCommand('ccpaAdmtAuditor.generateGpcManifest');
+        } else if (pick?.action === 'xcprivacy') {
+          await vscode.commands.executeCommand('ccpaAdmtAuditor.generateXcprivacy');
+        } else if (pick?.action === 'expense') {
+          await vscode.commands.executeCommand('ccpaAdmtAuditor.copyExpenseNote');
+        } else if (pick?.url) {
+          vscode.env.openExternal(vscode.Uri.parse(pick.url));
+        }
+      } else {
         vscode.window.showInformationMessage(`CCPA ADMT & Privacy: Clean (${audit.scannedFiles.length} file(s) scanned).`);
       }
       await maybePromptForReview(context);
@@ -416,6 +471,12 @@ function activate(context) {
     vscode.commands.registerCommand('ccpaAdmtAuditor.copyExpenseNote', async () => {
       await vscode.env.clipboard.writeText(MANAGER_EXPENSE_NOTE);
       vscode.window.showInformationMessage('Copied Manager Expense Note + Creem PDF/VAT receipt wording.');
+    }),
+    vscode.workspace.onDidOpenTextDocument(() => {
+      runRefresh({ interactive: false });
+    }),
+    vscode.window.onDidChangeActiveTextEditor((ed) => {
+      if (ed?.document) runRefresh({ interactive: false });
     }),
     vscode.workspace.onDidSaveTextDocument(() => {
       runRefresh({ interactive: false });

@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.0.2 (2026-12-26)
+- Removed startup warning popup so `activate()` silently scans workspaces and standalone files on `onDidOpenTextDocument` / `onDidChangeActiveTextEditor` (`onLanguage` lazy triggers).
+- Clicking the StatusBar (`$(warning) ADMT/GPC: N Critical/High (Fix)`) opens an interactive QuickPick with Markdown audit preview, starter manifest generators, and Creem `$9` Starter Pass.
+
 ## 1.0.1 (2026-12-26)
 - Added lazy workspace activation for `pyproject.toml`, `next.config.*`, and `index.html` alongside `package.json` and iOS Swift/PrivacyInfo files.
 - Moved Free vs `$9` / `$19` / `$49/mo` conversion comparison table, Jan 1, 2027 CCPA ADMT citation, Creem VAT/PDF expense note CTA, and Open VSX UTM tags above the fold in README.
