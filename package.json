@@ -2,7 +2,7 @@
   "name": "ccpa-admt-ai-privacy-manifest-auditor",
   "displayName": "CCPA ADMT 2027, Sec-GPC & iOS PrivacyInfo.xcprivacy Auditor",
   "description": "Free zero-upload auditor for Cursor, Windsurf & VS Code: catches California CCPA ADMT 2027 notice gaps, Sec-GPC privacy opt-out misses, and missing Apple PrivacyInfo.xcprivacy API declarations.",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "publisher": "flyinghippo",
   "license": "MIT",
   "repository": {
@@ -43,7 +43,10 @@
     "workspaceContains:**/PrivacyInfo.xcprivacy",
     "workspaceContains:**/*.swift",
     "workspaceContains:**/gpc.json",
-    "workspaceContains:**/package.json"
+    "workspaceContains:**/package.json",
+    "workspaceContains:**/pyproject.toml",
+    "workspaceContains:**/next.config.*",
+    "workspaceContains:**/index.html"
   ],
   "main": "./src/extension.js",
   "scripts": {

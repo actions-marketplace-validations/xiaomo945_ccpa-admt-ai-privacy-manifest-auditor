@@ -2,21 +2,16 @@
 
 Protect **Cursor, Windsurf, Claude Code, and VS Code** codebases ahead of **January 1, 2027 California CCPA ADMT enforcement** (`$2,849-$8,547/violation`), live **Sec-GPC / Global Privacy Control** audits, and **Apple App Store `PrivacyInfo.xcprivacy`** Required Reason API checks.
 
-> **Company Card Friendly (Instant Creem PDF/VAT Receipt, Zero Account Required):**
-> - **100% Local Zero-Upload Scanner + Free Starter Generators**: Unlimited local audits of AI/ADMT workflows, `navigator.globalPrivacyControl`, `.well-known/gpc.json`, and Swift/Obj-C Required Reason APIs (`UserDefaults`, file timestamps, disk space, system uptime), plus free 1-click `.well-known/gpc.json` and `PrivacyInfo.xcprivacy` starter generation.
-> - **Interactive CA ADMT & GPC Notice Grader**: [tryouraitools.com/tools/ca-admt-gpc-notice-grader/](https://tryouraitools.com/tools/ca-admt-gpc-notice-grader/?utm_source=openvsx&utm_medium=ext&utm_campaign=exp018_admt_privacy)
-> - **30-Day Starter Pass ($9 one-time, 1,000 live `Sec-GPC` checks)**: [Get $9 Starter Pass via Creem](https://www.creem.io/product/prod_2yrRHr0OZdowtBmDmryynL)
-> - **CCPA ADMT Notice & Risk Assessment Kit (Creem)**: [Get ADMT Legal Ops Kit](https://www.creem.io/product/prod_2aFwfluO92dDHwNnLTdLkC)
-> - **2027 Compliance Starter Pack ($9)**: [Get Compliance Starter Pack](https://www.creem.io/product/prod_4PLpRylHKkJvatLkeJQiUX)
-> - **Pro CI Tier ($49/mo)**: [Upgrade via Creem](https://www.creem.io/product/prod_7O6FEwgIIW0GwdAYcWuif2) | Claim Bearer Key: [/claim](https://einvoice-api.tryouraitools.com/claim)
+| Tier | Capabilities Included | Price | Instant Action (Company Card VAT Receipt) |
+| :--- | :--- | :---: | :--- |
+| **Free Local + Generators** | Unlimited CCPA ADMT, `PrivacyInfo.xcprivacy` & `gpc.json` scan + Free Starter Generators + 3/day live `Sec-GPC` check | `$0` | Built-In |
+| **30-Day Starter Pass** | **1,000 live `Sec-GPC` URL checks/30d** + **SARIF 2.1.0 & Legal Ops Markdown Audit Export** | **`$9` / 30d** | [Get $9 Starter Pass via Creem](https://www.creem.io/product/prod_2yrRHr0OZdowtBmDmryynL?utm_source=openvsx&utm_medium=readme&utm_campaign=exp018_admt_privacy) |
+| **CCPA ADMT Notice Kit** | Ready-to-publish 2027 CA Pre-Use Notice, Opt-Out Modal & ADMT Risk Assessment Workbook | **Creem Direct** | [Get ADMT Legal Ops Kit](https://www.creem.io/product/prod_2aFwfluO92dDHwNnLTdLkC?utm_source=openvsx&utm_medium=readme&utm_campaign=exp018_admt_privacy) |
+| **Pro CI / Starter Pack** | Unlimited team CI `Sec-GPC` & ADMT SARIF automation (`$49/mo`) or 2027 Starter Pack (`$9`) | **`$9 - $49/mo`** | [Upgrade Pro ($49/mo)](https://www.creem.io/product/prod_7O6FEwgIIW0GwdAYcWuif2?utm_source=openvsx&utm_medium=readme&utm_campaign=exp018_admt_privacy) · [Starter Pack ($9)](https://www.creem.io/product/prod_4PLpRylHKkJvatLkeJQiUX?utm_source=openvsx&utm_medium=readme&utm_campaign=exp018_admt_privacy) |
 
-| Capability | Free Local | 30-Day Pass ($9) | Pro CI ($49/mo) |
-| :--- | :---: | :---: | :---: |
-| CCPA ADMT 2027 Pre-Use Notice & Opt-Out Scanner | Unlimited | Unlimited | Unlimited |
-| Apple `PrivacyInfo.xcprivacy` Required Reason API Audit | Unlimited | Unlimited | Unlimited |
-| Free `.well-known/gpc.json` & `PrivacyInfo.xcprivacy` Generators | Included | Included | Included |
-| Opt-In Live URL `Sec-GPC` Header Verification | 3/day | 1,000 / 30d | 10,000+/mo |
-| SARIF 2.1.0 & Legal Ops Markdown Audit Export | - | Included | Included |
+> **Company Card Friendly (1-Field Key, Zero Account Required):**
+> - **Interactive CA ADMT & GPC Notice Grader**: [tryouraitools.com/tools/ca-admt-gpc-notice-grader/](https://tryouraitools.com/tools/ca-admt-gpc-notice-grader/?utm_source=openvsx&utm_medium=ext&utm_campaign=exp018_admt_privacy)
+> - **Instant Activation & Expense Approval**: Paste `ch_...` via `CCPA ADMT & Privacy: Activate Starter Pass Key` (or [/claim](https://einvoice-api.tryouraitools.com/claim)), and run `CCPA ADMT & Privacy: Copy Manager Expense Note` for instant Creem PDF/VAT receipt reimbursement copy.
 
 ## Companion GitHub Action (`@v1`)
 

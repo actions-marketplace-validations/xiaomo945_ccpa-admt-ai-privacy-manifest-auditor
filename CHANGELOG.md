@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.0.1 (2026-12-26)
+- Added lazy workspace activation for `pyproject.toml`, `next.config.*`, and `index.html` alongside `package.json` and iOS Swift/PrivacyInfo files.
+- Moved Free vs `$9` / `$19` / `$49/mo` conversion comparison table, Jan 1, 2027 CCPA ADMT citation, Creem VAT/PDF expense note CTA, and Open VSX UTM tags above the fold in README.
+
 ## 1.0.0 (2026-12-26)
 - Initial Open VSX, VS Code, and GitHub Action (`@v1`) release.
 - Local zero-upload scanner for California CCPA ADMT 2027 pre-use notice & opt-out gaps, `Sec-GPC` / `navigator.globalPrivacyControl` & `/.well-known/gpc.json` compliance, and Apple iOS `PrivacyInfo.xcprivacy` Required Reason APIs (`UserDefaults`, file timestamps, disk space, system uptime).
