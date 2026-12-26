@@ -1,0 +1,9 @@
+.git/**
+.github/**
+tests/**
+scripts/**
+.gitignore
+action.yml
+src/cli.js
+*.vsix
+node_modules/**

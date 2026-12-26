@@ -1,0 +1,7 @@
+# Changelog
+
+## 1.0.0 (2026-12-26)
+- Initial Open VSX, VS Code, and GitHub Action (`@v1`) release.
+- Local zero-upload scanner for California CCPA ADMT 2027 pre-use notice & opt-out gaps, `Sec-GPC` / `navigator.globalPrivacyControl` & `/.well-known/gpc.json` compliance, and Apple iOS `PrivacyInfo.xcprivacy` Required Reason APIs (`UserDefaults`, file timestamps, disk space, system uptime).
+- Added free `.well-known/gpc.json` and `PrivacyInfo.xcprivacy` starter generators.
+- Added opt-in Live URL `Sec-GPC` checker (`einvoice-api.tryouraitools.com/v1/validate/sec-gpc`), SARIF 2.1.0 & Markdown Legal Ops sign-off report export, 1-step Creem Checkout ID activation with 14-day offline grace cache, and Manager Expense Note copy command.

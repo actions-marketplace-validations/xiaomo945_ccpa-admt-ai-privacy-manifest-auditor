@@ -1,0 +1,106 @@
+{
+  "name": "ccpa-admt-ai-privacy-manifest-auditor",
+  "displayName": "CCPA ADMT 2027, Sec-GPC & iOS PrivacyInfo.xcprivacy Auditor",
+  "description": "Free zero-upload auditor for Cursor, Windsurf & VS Code: catches California CCPA ADMT 2027 notice gaps, Sec-GPC privacy opt-out misses, and missing Apple PrivacyInfo.xcprivacy API declarations.",
+  "version": "1.0.0",
+  "publisher": "flyinghippo",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/xiaomo945/ccpa-admt-ai-privacy-manifest-auditor.git"
+  },
+  "homepage": "https://tryouraitools.com/tools/ca-admt-gpc-notice-grader/?utm_source=openvsx&utm_medium=ext&utm_campaign=exp018_admt_privacy",
+  "icon": "media/icon.png",
+  "engines": {
+    "vscode": "^1.85.0"
+  },
+  "categories": [
+    "Linters",
+    "Other"
+  ],
+  "keywords": [
+    "ccpa",
+    "admt",
+    "sec-gpc",
+    "global-privacy-control",
+    "privacyinfo",
+    "xcprivacy",
+    "ios-privacy",
+    "cpra",
+    "ai-compliance",
+    "compliance-2027"
+  ],
+  "activationEvents": [
+    "onCommand:ccpaAdmtAuditor.scanWorkspace",
+    "onCommand:ccpaAdmtAuditor.verifyLiveSecGpc",
+    "onCommand:ccpaAdmtAuditor.generateGpcManifest",
+    "onCommand:ccpaAdmtAuditor.generateXcprivacy",
+    "onCommand:ccpaAdmtAuditor.exportAuditReport",
+    "onCommand:ccpaAdmtAuditor.activateKey",
+    "onCommand:ccpaAdmtAuditor.openUpgrade",
+    "onCommand:ccpaAdmtAuditor.copyExpenseNote",
+    "onView:ccpaAdmtAuditorView",
+    "workspaceContains:**/PrivacyInfo.xcprivacy",
+    "workspaceContains:**/*.swift",
+    "workspaceContains:**/gpc.json",
+    "workspaceContains:**/package.json"
+  ],
+  "main": "./src/extension.js",
+  "scripts": {
+    "test": "node --test tests/auditor.test.mjs",
+    "package": "node scripts/build-vsix.mjs"
+  },
+  "contributes": {
+    "viewsContainers": {
+      "activitybar": [
+        {
+          "id": "ccpa-admt-ai-privacy-auditor",
+          "title": "ADMT & Privacy Guard",
+          "icon": "media/sidebar-icon.svg"
+        }
+      ]
+    },
+    "views": {
+      "ccpa-admt-ai-privacy-auditor": [
+        {
+          "id": "ccpaAdmtAuditorView",
+          "name": "ADMT, Sec-GPC & PrivacyInfo.xcprivacy"
+        }
+      ]
+    },
+    "commands": [
+      {
+        "command": "ccpaAdmtAuditor.scanWorkspace",
+        "title": "CCPA ADMT & Privacy: Scan Workspace (Free Zero-Upload)"
+      },
+      {
+        "command": "ccpaAdmtAuditor.verifyLiveSecGpc",
+        "title": "CCPA ADMT & Privacy: Verify Live URL Sec-GPC & gpc.json (3 free/day)"
+      },
+      {
+        "command": "ccpaAdmtAuditor.generateGpcManifest",
+        "title": "CCPA ADMT & Privacy: Generate .well-known/gpc.json Starter (Free)"
+      },
+      {
+        "command": "ccpaAdmtAuditor.generateXcprivacy",
+        "title": "CCPA ADMT & Privacy: Generate iOS PrivacyInfo.xcprivacy Starter (Free)"
+      },
+      {
+        "command": "ccpaAdmtAuditor.exportAuditReport",
+        "title": "CCPA ADMT & Privacy: Export SARIF 2.1.0 & Audit Sign-Off ($9 Pass / Pro)"
+      },
+      {
+        "command": "ccpaAdmtAuditor.activateKey",
+        "title": "CCPA ADMT & Privacy: Activate Starter Pass Key or Creem Checkout ID"
+      },
+      {
+        "command": "ccpaAdmtAuditor.openUpgrade",
+        "title": "CCPA ADMT & Privacy: Unlock $9 Starter Pass, ADMT Kit or $49/mo Pro"
+      },
+      {
+        "command": "ccpaAdmtAuditor.copyExpenseNote",
+        "title": "CCPA ADMT & Privacy: Copy Manager Expense Note (Company Card / VAT Receipt)"
+      }
+    ]
+  }
+}
