@@ -1,5 +1,10 @@
 # CCPA ADMT 2027, Sec-GPC & iOS PrivacyInfo.xcprivacy Auditor
 
+- **Install on VS Code Marketplace**: [marketplace.visualstudio.com/items?itemName=flyinghippo.ccpa-admt-ai-privacy-manifest-auditor](https://marketplace.visualstudio.com/items?itemName=flyinghippo.ccpa-admt-ai-privacy-manifest-auditor)
+- **Install on Open VSX (Cursor / Windsurf / VSCodium)**: [open-vsx.org/extension/flyinghippo/ccpa-admt-ai-privacy-manifest-auditor](https://open-vsx.org/extension/flyinghippo/ccpa-admt-ai-privacy-manifest-auditor)
+- **GitHub Marketplace Action**: [github.com/marketplace/actions/ccpa-admt-2027-sec-gpc-ios-privacyinfo-auditor](https://github.com/marketplace/actions/ccpa-admt-2027-sec-gpc-ios-privacyinfo-auditor)
+- **Free Companion Web Tool**: [tryouraitools.com/tools/ca-admt-gpc-notice-grader/](https://tryouraitools.com/tools/ca-admt-gpc-notice-grader/?utm_source=github&utm_medium=readme&utm_campaign=exp018_admt_privacy)
+
 Protect **Cursor, Windsurf, Claude Code, and VS Code** codebases ahead of **January 1, 2027 California CCPA ADMT enforcement** (`$2,849-$8,547/violation`), live **Sec-GPC / Global Privacy Control** audits, and **Apple App Store `PrivacyInfo.xcprivacy`** Required Reason API checks.
 
 | Tier | Capabilities Included | Price | Instant Action (Company Card VAT Receipt) |
