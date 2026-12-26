@@ -41,3 +41,6 @@ MIT
 
 ## 2027 California CPPA ADMT Quick Reference
 - Free Public Checklist (Jan 1 Active): [CA CPPA ADMT Pre-Use Notice & Opt-Out Checklist Gist](https://gist.github.com/xiaomo945/f64bd9bd87842bf64cf2b159d0de47a0) | [All 22 Q1 Compliance Checklists](https://gist.github.com/xiaomo945/1f9313d6413dcced0ee33b0f5e3bfce5)
+
+## 2027 US Global Privacy Control (`Sec-GPC: 1`) Empirical Audit
+- Study #16 (`n=150` live A/B header audit): [Sec-GPC: 1 Compliance Audit Gist](https://gist.github.com/xiaomo945/76ac47916a4919ea413a18f240f6e94d) | [All 24 Free Q1 Compliance Checklists](https://gist.github.com/xiaomo945/1f9313d6413dcced0ee33b0f5e3bfce5)
