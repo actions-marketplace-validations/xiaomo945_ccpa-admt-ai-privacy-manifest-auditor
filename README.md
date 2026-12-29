@@ -1,5 +1,7 @@
 # CCPA ADMT 2027, Sec-GPC & iOS PrivacyInfo.xcprivacy Auditor
 
+![CCPA ADMT 2027, Sec-GPC & iOS PrivacyInfo Auditor](media/banner.png)
+
 - **Install on VS Code Marketplace**: [marketplace.visualstudio.com/items?itemName=flyinghippo.ccpa-admt-ai-privacy-manifest-auditor](https://marketplace.visualstudio.com/items?itemName=flyinghippo.ccpa-admt-ai-privacy-manifest-auditor)
 - **Install on Open VSX (Cursor / Windsurf / VSCodium)**: [open-vsx.org/extension/flyinghippo/ccpa-admt-ai-privacy-manifest-auditor](https://open-vsx.org/extension/flyinghippo/ccpa-admt-ai-privacy-manifest-auditor)
 - **GitHub Marketplace Action**: [github.com/marketplace/actions/ccpa-admt-2027-sec-gpc-ios-privacyinfo-auditor](https://github.com/marketplace/actions/ccpa-admt-2027-sec-gpc-ios-privacyinfo-auditor)
