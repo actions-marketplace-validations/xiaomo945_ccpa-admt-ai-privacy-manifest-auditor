@@ -54,3 +54,4 @@ MIT
 - **Offline Compliance Kit (Gumroad Mirror)**: [DP-25 California CPPA ADMT Compliance Pack ($29)](https://9062378722276.gumroad.com/l/2027-california-cppa-admt-compliance-pack?utm_source=github_readme)
 
 - **California AI Transparency Act SB 942 / AB 853 / C2PA + Top 34 Free PDF Bundle**: [CA AI Transparency Checklist (DP-47)](https://gist.github.com/xiaomo945/aa720d803bcacdc5474378fdcde03b65) · [Download Top 34 Free PDF Bundle ZIP (68 Files)](https://github.com/xiaomo945/us-compliance-validator-mcp/releases/download/v2027.1-free-compliance-bundle/Top34-Free-2027-Compliance-CheatSheets-PDF-Bundle.zip) · [All 45 Free Checklists](https://gist.github.com/xiaomo945/1f9313d6413dcced0ee33b0f5e3bfce5)
+- **California Jan 1, 2027 AI Transparency SB 942 / C2PA Provenance Pack (Gumroad)**: [DP-47 Pack ($29)](https://9062378722276.gumroad.com/l/2027-california-caita-sb942-sb1000-c2pa-provenance-pack?utm_source=github_readme)
