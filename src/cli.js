@@ -69,7 +69,7 @@ function buildCiSummary(audit, { sarifPath = '', liveGpcResult = null } = {}) {
     `- **90-Day Team Project Pass ($49 one-time, up to 5 devs, 15,000 checks, single VAT receipt)**: [Get $49 Team Pass](https://www.creem.io/product/prod_1CENIyBiLdpYRZkObnGTce)`,
     `- **2027 Compliance Starter Pack ($9)**: [Get Starter Pack](${CREEM_COMPLIANCE_PACK_URL})`,
     `- **CCPA ADMT Notice & Risk Assessment Kit ($19)**: [Get ADMT Kit](${CREEM_ADMT_NOTICE_KIT_URL})`,
-    `- **Unlimited Pro CI Plan ($49/mo)**: [Upgrade via Creem](${CREEM_PRO_49_URL}) | [Claim Bearer Key](${KEY_CLAIM_URL})`,
+    `- **Claim Bearer Key**: [Activate Checkout ID (/claim)](${KEY_CLAIM_URL})`,
     '',
   );
   return lines.join('\n');

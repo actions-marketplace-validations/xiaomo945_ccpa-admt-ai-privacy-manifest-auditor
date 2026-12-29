@@ -91,8 +91,8 @@ class AdmtTreeProvider {
     if (el) return [];
     const items = [
       new AuditTreeItem(
-        this.hasPro ? 'Tier: STARTER PASS / PRO ACTIVE' : 'Tier: FREE LOCAL + 3/DAY LIVE GPC',
-        this.hasPro ? '14-Day Offline Grace Active' : 'Unlock $9 Pass / ADMT Kit / $49 Pro',
+        this.hasPro ? 'Tier: STARTER PASS / TEAM PASS ACTIVE' : 'Tier: FREE LOCAL + 2/DAY PER IP LIVE GPC',
+        this.hasPro ? '14-Day Offline Grace Active' : 'Unlock $9 30d Solo / $49 90d Team Pass',
         { command: this.hasPro ? 'ccpaAdmtAuditor.activateKey' : 'ccpaAdmtAuditor.openUpgrade', title: 'Manage Plan' },
       ),
       new AuditTreeItem('Scan Workspace Now (Free)', 'ADMT 2027, Sec-GPC & PrivacyInfo.xcprivacy', {
@@ -100,7 +100,7 @@ class AdmtTreeProvider {
         title: 'Scan Workspace',
       }),
       new AuditTreeItem(
-        this.lastLiveGpc ? `Live Sec-GPC: ${this.lastLiveGpc}` : 'Verify Live URL Sec-GPC (3 free/day)',
+        this.lastLiveGpc ? `Live Sec-GPC: ${this.lastLiveGpc}` : 'Verify Live URL Sec-GPC (2 free/day per IP)',
         'Opt-in public URL header check',
         { command: 'ccpaAdmtAuditor.verifyLiveSecGpc', title: 'Verify Live URL Sec-GPC' },
       ),
@@ -179,8 +179,8 @@ async function openUpgradePicker() {
         url: CREEM_COMPLIANCE_PACK_URL,
       },
       {
-        label: '$(credit-card) Unlimited Pro CI Plan - $49/mo (Creem)',
-        description: 'Team multi-repo compliance automation',
+        label: '$(credit-card) 90-Day Team Pass (5 Devs) - $49 one-time (Creem)',
+        description: '15,000 shared checks/90d across Track B gateways, zero auto-renew',
         url: CREEM_PRO_49_URL,
       },
       {
@@ -487,7 +487,7 @@ function renderAdmtWebviewHtml({ audit, unlocked, gatewayStatus = '', firstLine,
     vscode.commands.registerCommand('ccpaAdmtAuditor.scanWorkspace', async () => runRefresh({ interactive: true })),
     vscode.commands.registerCommand('ccpaAdmtAuditor.verifyLiveSecGpc', async () => {
       const targetUrl = await vscode.window.showInputBox({
-        prompt: 'Enter a public HTTPS URL to verify Sec-GPC & /.well-known/gpc.json (3 free/day)',
+        prompt: 'Enter a public HTTPS URL to verify Sec-GPC & /.well-known/gpc.json (2 free calls/day per IP)',
         placeHolder: 'https://yoursite.com',
         ignoreFocusOut: true,
       });

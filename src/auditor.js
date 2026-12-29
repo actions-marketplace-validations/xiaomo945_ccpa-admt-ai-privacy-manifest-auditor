@@ -12,7 +12,7 @@ const WEB_GRADER_URL =
 const CREEM_STARTER_PASS_9_URL = 'https://www.creem.io/product/prod_2yrRHr0OZdowtBmDmryynL';
 const CREEM_COMPLIANCE_PACK_URL = 'https://www.creem.io/product/prod_4PLpRylHKkJvatLkeJQiUX';
 const CREEM_ADMT_NOTICE_KIT_URL = 'https://www.creem.io/product/prod_2aFwfluO92dDHwNnLTdLkC';
-const CREEM_PRO_49_URL = 'https://www.creem.io/product/prod_7O6FEwgIIW0GwdAYcWuif2';
+const CREEM_PRO_49_URL = 'https://www.creem.io/product/prod_1CENIyBiLdpYRZkObnGTce';
 const MANAGER_EXPENSE_NOTE =
   'Subject: Compliance Approval - CCPA ADMT 2027, Sec-GPC & iOS PrivacyInfo.xcprivacy Toolkit ($9-$49)\n\nHi Manager,\nCalifornia CCPA ADMT rules enforce on 2027-01-01 ($2,849-$8,547/violation) alongside Apple PrivacyInfo.xcprivacy App Store checks. I am requesting company-card approval for the $9 Starter Pass (1,000 live Sec-GPC checks/30d) or ADMT Legal Ops Kit via Creem (instant PDF/VAT receipt included).';
 
@@ -148,7 +148,7 @@ async function verifyLiveSecGpc(rawUrl, apiKey = '', { fetchImpl = fetch } = {})
       quotaExceeded: true,
       status: res.status,
       url: cleanUrl,
-      message: data.message || `Free daily live Sec-GPC limit reached (3/day). Unlock 1,000 live checks for $9: ${CREEM_STARTER_PASS_9_URL}`,
+      message: data.message || `Free daily live Sec-GPC limit reached (2 free calls/day per IP). Unlock 1,000 live checks for $9 (30d, zero auto-renew): ${CREEM_STARTER_PASS_9_URL}`,
     };
   }
   if (!res.ok) {

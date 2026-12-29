@@ -2,7 +2,7 @@
   "name": "ccpa-admt-ai-privacy-manifest-auditor",
   "displayName": "CCPA ADMT 2027, Sec-GPC & iOS PrivacyInfo.xcprivacy Auditor",
   "description": "Free zero-upload auditor catching California CCPA ADMT 2027 notice gaps, Sec-GPC opt-out misses, and missing Apple PrivacyInfo.xcprivacy declarations.",
-  "version": "1.0.3",
+  "version": "1.0.4",
   "publisher": "flyinghippo",
   "license": "MIT",
   "repository": {
@@ -85,7 +85,7 @@
       },
       {
         "command": "ccpaAdmtAuditor.verifyLiveSecGpc",
-        "title": "CCPA ADMT & Privacy: Verify Live URL Sec-GPC & gpc.json (3 free/day)"
+        "title": "CCPA ADMT & Privacy: Verify Live URL Sec-GPC & gpc.json (2 free/day per IP)"
       },
       {
         "command": "ccpaAdmtAuditor.generateGpcManifest",
@@ -105,7 +105,7 @@
       },
       {
         "command": "ccpaAdmtAuditor.openUpgrade",
-        "title": "CCPA ADMT & Privacy: Unlock $9 Starter Pass, ADMT Kit or $49/mo Pro"
+        "title": "CCPA ADMT & Privacy: Unlock $9 30d Solo Pass or $49 90d Team Pass"
       },
       {
         "command": "ccpaAdmtAuditor.copyExpenseNote",

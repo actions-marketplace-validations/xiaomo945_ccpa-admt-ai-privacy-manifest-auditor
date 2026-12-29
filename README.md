@@ -9,10 +9,10 @@ Protect **Cursor, Windsurf, Claude Code, and VS Code** codebases ahead of **Janu
 
 | Tier | Capabilities Included | Price | Instant Action (Company Card VAT Receipt) |
 | :--- | :--- | :---: | :--- |
-| **Free Local + Generators** | Unlimited CCPA ADMT, `PrivacyInfo.xcprivacy` & `gpc.json` scan + Free Starter Generators + 3/day live `Sec-GPC` check | `$0` | Built-In |
-| **30-Day Starter Pass** | **1,000 live `Sec-GPC` URL checks/30d** + **SARIF 2.1.0 & Legal Ops Markdown Audit Export** | **`$9` / 30d** | [Get $9 Starter Pass via Creem](https://www.creem.io/product/prod_2yrRHr0OZdowtBmDmryynL?utm_source=openvsx&utm_medium=readme&utm_campaign=exp018_admt_privacy) |
+| **Free Local + Generators** | Unlimited CCPA ADMT, `PrivacyInfo.xcprivacy` & `gpc.json` scan + Free Starter Generators + 2 free calls/day per IP live `Sec-GPC` check | `$0` | Built-In |
+| **30-Day Solo Pass** | **1,000 live `Sec-GPC` URL checks/30d** + **SARIF 2.1.0 & Legal Ops Markdown Audit Export** (one-time, zero auto-renew) | **`$9` / 30d** | [Get $9 30d Solo Pass via Creem](https://www.creem.io/product/prod_2yrRHr0OZdowtBmDmryynL?utm_source=openvsx&utm_medium=readme&utm_campaign=exp018_admt_privacy) |
 | **CCPA ADMT Notice Kit** | Ready-to-publish 2027 CA Pre-Use Notice, Opt-Out Modal & ADMT Risk Assessment Workbook | **Creem Direct** | [Get ADMT Legal Ops Kit](https://www.creem.io/product/prod_2aFwfluO92dDHwNnLTdLkC?utm_source=openvsx&utm_medium=readme&utm_campaign=exp018_admt_privacy) |
-| **Pro CI / Starter Pack** | Unlimited team CI `Sec-GPC` & ADMT SARIF automation (`$49/mo`) or 2027 Starter Pack (`$9`) | **`$9 - $49/mo`** | [Upgrade Pro ($49/mo)](https://www.creem.io/product/prod_7O6FEwgIIW0GwdAYcWuif2?utm_source=openvsx&utm_medium=readme&utm_campaign=exp018_admt_privacy) · [Starter Pack ($9)](https://www.creem.io/product/prod_4PLpRylHKkJvatLkeJQiUX?utm_source=openvsx&utm_medium=readme&utm_campaign=exp018_admt_privacy) |
+| **90-Day Team Pass (Up to 5 Devs)** | **15,000 shared live checks/90d** across all Track B compliance gateways + SARIF CI export (one-time, zero auto-renew, single VAT receipt) | **`$49` / 90d** | [Get $49 Team Pass (5 Devs)](https://www.creem.io/product/prod_1CENIyBiLdpYRZkObnGTce?utm_source=openvsx&utm_medium=readme&utm_campaign=exp018_admt_privacy) · [Starter Pack ($9)](https://www.creem.io/product/prod_4PLpRylHKkJvatLkeJQiUX?utm_source=openvsx&utm_medium=readme&utm_campaign=exp018_admt_privacy) |
 
 > **Company Card Friendly (1-Field Key, Zero Account Required):**
 > - **Interactive CA ADMT & GPC Notice Grader**: [tryouraitools.com/tools/ca-admt-gpc-notice-grader/](https://tryouraitools.com/tools/ca-admt-gpc-notice-grader/?utm_source=openvsx&utm_medium=ext&utm_campaign=exp018_admt_privacy)

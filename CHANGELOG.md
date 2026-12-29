@@ -1,5 +1,8 @@
 # Changelog
 
+## 1.0.4 (2026-12-29)
+- Aligned all active pricing, command titles, and quota copy to unified Track B one-time passes: `2 free calls/day per IP`, `$9` 30-Day Solo Pass (`prod_2yrRHr0OZdowtBmDmryynL`, 1,000 checks, zero auto-renew), and `$49` 90-Day Team Pass (`prod_1CENIyBiLdpYRZkObnGTce`, up to 5 devs, 15,000 shared checks, zero auto-renew). Removed legacy `$49/mo` (`prod_7O6F`) active offer.
+
 ## 1.0.3 (2026-12-26)
 - Upgraded StatusBar click into an interactive CCPA ADMT 2027, Sec-GPC & PrivacyInfo.xcprivacy Auto-Fix Webview Panel (`createWebviewPanel`) featuring CSS `blur(4px)` remediation preview, 1-click live `einvoice-api.tryouraitools.com/v1/validate/sec-gpc` verification, `$9` 30d Solo / `$49` 90d Team Pass (`prod_1CENIyBiLdpYRZkObnGTce`), and inline `ch_...` license activation.
 
