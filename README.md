@@ -1,5 +1,7 @@
 # CCPA ADMT 2027, Sec-GPC & iOS PrivacyInfo.xcprivacy Auditor
 
+![CCPA ADMT 2027, Sec-GPC & iOS PrivacyInfo Auditor](media/banner.png)
+
 - **Install on VS Code Marketplace**: [marketplace.visualstudio.com/items?itemName=flyinghippo.ccpa-admt-ai-privacy-manifest-auditor](https://marketplace.visualstudio.com/items?itemName=flyinghippo.ccpa-admt-ai-privacy-manifest-auditor)
 - **Install on Open VSX (Cursor / Windsurf / VSCodium)**: [open-vsx.org/extension/flyinghippo/ccpa-admt-ai-privacy-manifest-auditor](https://open-vsx.org/extension/flyinghippo/ccpa-admt-ai-privacy-manifest-auditor)
 - **GitHub Marketplace Action**: [github.com/marketplace/actions/ccpa-admt-2027-sec-gpc-ios-privacyinfo-auditor](https://github.com/marketplace/actions/ccpa-admt-2027-sec-gpc-ios-privacyinfo-auditor)
@@ -10,12 +12,12 @@ Protect **Cursor, Windsurf, Claude Code, and VS Code** codebases ahead of **Janu
 | Tier | Capabilities Included | Price | Instant Action (Company Card VAT Receipt) |
 | :--- | :--- | :---: | :--- |
 | **Free Local + Generators** | Unlimited CCPA ADMT, `PrivacyInfo.xcprivacy` & `gpc.json` scan + Free Starter Generators + 2 free calls/day per IP live `Sec-GPC` check | `$0` | Built-In |
-| **30-Day Solo Pass** | **1,000 live `Sec-GPC` URL checks/30d** + **SARIF 2.1.0 & Legal Ops Markdown Audit Export** (one-time, zero auto-renew) | **`$9` / 30d** | [Get $9 30d Solo Pass via Creem](https://www.creem.io/product/prod_2yrRHr0OZdowtBmDmryynL?utm_source=openvsx&utm_medium=readme&utm_campaign=exp018_admt_privacy) |
-| **CCPA ADMT Notice Kit** | Ready-to-publish 2027 CA Pre-Use Notice, Opt-Out Modal & ADMT Risk Assessment Workbook | **Creem Direct** | [Get ADMT Legal Ops Kit](https://www.creem.io/product/prod_2aFwfluO92dDHwNnLTdLkC?utm_source=openvsx&utm_medium=readme&utm_campaign=exp018_admt_privacy) |
-| **90-Day Team Pass (Up to 5 Devs)** | **15,000 shared live checks/90d** across all Track B compliance gateways + SARIF CI export (one-time, zero auto-renew, single VAT receipt) | **`$49` / 90d** | [Get $49 Team Pass (5 Devs)](https://www.creem.io/product/prod_1CENIyBiLdpYRZkObnGTce?utm_source=openvsx&utm_medium=readme&utm_campaign=exp018_admt_privacy) · [Starter Pack ($9)](https://www.creem.io/product/prod_4PLpRylHKkJvatLkeJQiUX?utm_source=openvsx&utm_medium=readme&utm_campaign=exp018_admt_privacy) |
+| **30-Day Solo Pass** | **1,000 live `Sec-GPC` URL checks/30d** + **SARIF 2.1.0 & Legal Ops Markdown Audit Export** (one-time, zero auto-renew) | **`$9` / 30d** | [Get $9 30d Solo Pass via Creem](https://www.creem.io/product/prod_2yrRHr0OZdowtBmDmryynL?utm_source=github&utm_medium=readme&utm_campaign=exp018_admt_privacy) |
+| **CCPA ADMT Notice Kit** | Ready-to-publish 2027 CA Pre-Use Notice, Opt-Out Modal & ADMT Risk Assessment Workbook | **Creem Direct** | [Get ADMT Legal Ops Kit](https://www.creem.io/product/prod_2aFwfluO92dDHwNnLTdLkC?utm_source=github&utm_medium=readme&utm_campaign=exp018_admt_privacy) |
+| **90-Day Team Pass (Up to 5 Devs)** | **15,000 shared live checks/90d** across all Track B compliance gateways + SARIF CI export (one-time, zero auto-renew, single VAT receipt) | **`$49` / 90d** | [Get $49 Team Pass (5 Devs)](https://www.creem.io/product/prod_1CENIyBiLdpYRZkObnGTce?utm_source=github&utm_medium=readme&utm_campaign=exp018_admt_privacy) · [Starter Pack ($9)](https://www.creem.io/product/prod_4PLpRylHKkJvatLkeJQiUX?utm_source=github&utm_medium=readme&utm_campaign=exp018_admt_privacy) |
 
 > **Company Card Friendly (1-Field Key, Zero Account Required):**
-> - **Interactive CA ADMT & GPC Notice Grader**: [tryouraitools.com/tools/ca-admt-gpc-notice-grader/](https://tryouraitools.com/tools/ca-admt-gpc-notice-grader/?utm_source=openvsx&utm_medium=ext&utm_campaign=exp018_admt_privacy)
+> - **Interactive CA ADMT & GPC Notice Grader**: [tryouraitools.com/tools/ca-admt-gpc-notice-grader/](https://tryouraitools.com/tools/ca-admt-gpc-notice-grader/?utm_source=github&utm_medium=readme&utm_campaign=exp018_admt_privacy)
 > - **Instant Activation & Expense Approval**: Paste `ch_...` via `CCPA ADMT & Privacy: Activate Starter Pass Key` (or [/claim](https://einvoice-api.tryouraitools.com/claim)), and run `CCPA ADMT & Privacy: Copy Manager Expense Note` for instant Creem PDF/VAT receipt reimbursement copy.
 
 ## Companion GitHub Action (`@v1`)
